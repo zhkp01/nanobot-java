@@ -1,0 +1,67 @@
+# Test Configuration for Nanobot
+
+spring:
+  application:
+    name: nanobot-test
+
+  # Disable web server for tests unless needed
+  main:
+    web-application-type: none
+
+  # Test-specific logging
+  logging:
+    level:
+      com.nanobot: DEBUG
+      root: INFO
+
+# Nanobot Test Configuration
+nanobot:
+  agent:
+    name: TestBot
+    systemPrompt: "You are a test assistant."
+    maxTurns: 5
+    maxTokens: 1024
+    temperature: 0.5
+    memoryEnabled: true
+    skillsEnabled: true
+    skillsDir: ./test-skills
+
+  llm:
+    defaultProvider: openai
+    defaultModel: gpt-3.5-turbo
+    apiKey: test-api-key
+    timeout: 30
+    toolCallingEnabled: true
+
+  channels:
+    telegram:
+      enabled: false
+    discord:
+      enabled: false
+    slack:
+      enabled: false
+    feishu:
+      enabled: false
+
+  tools:
+    fileEnabled: true
+    shellEnabled: false
+    webEnabled: false
+    messageEnabled: true
+    cronEnabled: true
+    shellTimeout: 5
+    workspacePath: ./test-workspace
+    fileAllowedPaths: ./test-workspace
+    fileBlockedPaths: /etc,/sys,/proc
+
+  session:
+    timeout: 5
+    maxSessions: 100
+    storagePath: ./test-data/sessions
+    persistenceEnabled: false
+
+  workspace:
+    path: ./test-workspace
+    memoryFile: TEST_MEMORY.md
+    historyFile: TEST_HISTORY.md
+    autoSaveInterval: 30

@@ -1,0 +1,134 @@
+# Nanobot Configuration
+
+spring:
+  application:
+    name: nanobot
+  profiles:
+    active: dev
+
+  # WebFlux Configuration
+  webflux:
+    base-path: /
+
+  # Actuator Configuration
+  management:
+    endpoints:
+      web:
+        exposure:
+          include: health,info,metrics,prometheus
+    endpoint:
+      health:
+        show-details: always
+    metrics:
+      export:
+        prometheus:
+          enabled: true
+
+# Nanobot Configuration
+nanobot:
+  # Agent Configuration
+  agent:
+    name: Nanobot
+    systemPrompt: |
+      You are Nanobot, an AI assistant with access to various tools.
+      You are helpful, friendly, and aim to be accurate in your responses.
+      When you don't know something, admit it and ask for clarification.
+      Use tools when they can help complete tasks efficiently.
+    maxTurns: 10
+    maxTokens: 2048
+    temperature: 0.7
+    memoryEnabled: true
+    skillsEnabled: true
+    skillsDir: ./skills
+
+  # LLM Provider Configuration
+  llm:
+    defaultProvider: openai
+    defaultModel: gpt-4
+    apiKey: ${LLM_API_KEY:} # Set via environment variable
+    baseUrl: ${LLM_BASE_URL:} # Optional custom base URL
+    timeout: 120
+    toolCallingEnabled: true
+
+  # Channel Configuration
+  channels:
+    telegram:
+      enabled: ${TELEGRAM_ENABLED:false}
+      token: ${TELEGRAM_BOT_TOKEN:}
+      allowedUsers: ${TELEGRAM_ALLOWED_USERS:}
+      allowedChats: ${TELEGRAM_ALLOWED_CHATS:}
+
+    discord:
+      enabled: ${DISCORD_ENABLED:false}
+      token: ${DISCORD_BOT_TOKEN:}
+      allowedGuilds: ${DISCORD_ALLOWED_GUILDS:}
+      allowedChannels: ${DISCORD_ALLOWED_CHANNELS:}
+
+    slack:
+      enabled: ${SLACK_ENABLED:false}
+      botToken: ${SLACK_BOT_TOKEN:}
+      appToken: ${SLACK_APP_TOKEN:}
+      allowedTeams: ${SLACK_ALLOWED_TEAMS:}
+
+    feishu:
+      enabled: ${FEISHU_ENABLED:false}
+      appId: ${FEISHU_APP_ID:}
+      appSecret: ${FEISHU_APP_SECRET:}
+      encryptKey: ${FEISHU_ENCRYPT_KEY:}
+      verificationToken: ${FEISHU_VERIFICATION_TOKEN:}
+      eventUrl: ${FEISHU_EVENT_URL:}
+
+  # Tools Configuration
+  tools:
+    fileEnabled: true
+    shellEnabled: true
+    webEnabled: true
+    messageEnabled: true
+    cronEnabled: true
+    shellTimeout: 30
+    shellAllowedCommands: ".*"
+    shellBlockedCommands: "(rm -rf|format|mkfs|dd if=)"
+    workspacePath: ./workspace
+    fileAllowedPaths: ./workspace
+    fileBlockedPaths: /etc,/sys,/proc,/root,/home
+
+  # Session Configuration
+  session:
+    timeout: 60
+    maxSessions: 1000
+    storagePath: ./data/sessions
+    persistenceEnabled: true
+
+  # Workspace Configuration
+  workspace:
+    path: ./workspace
+    memoryFile: MEMORY.md
+    historyFile: HISTORY.md
+    autoSaveInterval: 60
+
+---
+# Production Profile
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+nanobot:
+  agent:
+    maxTokens: 4096
+  llm:
+    timeout: 180
+  session:
+    persistenceEnabled: true
+
+---
+# Development Profile
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+logging:
+  level:
+    com.nanobot: DEBUG
+    org.springframework.web: INFO

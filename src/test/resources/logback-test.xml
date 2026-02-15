@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Suppress some logs during tests for cleaner output -->
+    <logger name="org.telegram" level="WARN"/>
+    <logger name="net.dv8tion" level="WARN"/>
+    <logger name="com.slack" level="WARN"/>
+    <logger name="com.larksuite" level="WARN"/>
+    <logger name="reactor.netty" level="WARN"/>
+    <logger name="okhttp3" level="WARN"/>
+    <logger name="dev.langchain4j" level="WARN"/>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>
